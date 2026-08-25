@@ -15,10 +15,12 @@ if OS.mac?
   # Applications
   cask 'ghostty'                       # a better terminal emulator
   cask 'wezterm'                       # a better terminal emulator
+  cask 'cmux'                          # Ghostty-based terminal for AI coding agents
   cask '1password/tap/1password-cli'   # 1Password CLI
   cask 'karabiner-elements'            # keyboard customizer
   cask 'nikitabobko/tap/aerospace'     # a tiling window manager
   cask 'claude-code'                   # Claude AI CLI
+  cask 'dbeaver-community'             # universal database GUI / SQL client
 
   # Fonts
   cask 'font-symbols-only-nerd-font'   # nerd-only symbols font
@@ -60,6 +62,7 @@ brew 'shellcheck'                      # diagnostics for shell sripts
 brew 'stylua'                          # lua code formatter
 brew 'tmux'                            # terminal multiplexer
 brew 'tree'                            # pretty-print directory contents
+brew 'uv'                              # Python tool manager (installs harlequin + hsql, see dot-homebrew)
 brew 'wdiff'                           # word differences in text files
 brew 'wget'                            # internet file retriever
 brew 'zoxide'                          # switch between most used directories
