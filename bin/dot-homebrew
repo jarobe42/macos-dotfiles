@@ -68,6 +68,18 @@ homebrew_bundle() {
   echo -e
   log_info "Installing fzf"
   "$(brew --prefix)"/opt/fzf/install --key-bindings --completion --no-update-rc --no-bash --no-fish
+
+  # install harlequin + hsql (terminal SQL client: TUI + headless) via uv.
+  # Installed through uv rather than a brew formula so the harlequin-postgres
+  # adapter lives in the same environment as the client — brew's sealed Python
+  # venvs can't take adapter plugins. Idempotent: a no-op if already installed.
+  echo -e
+  log_info "Installing harlequin + hsql (uv tool)"
+  if command -v uv &>/dev/null; then
+    uv tool install harlequin --with harlequin-postgres
+  else
+    log_warning "uv not found on PATH; skipping harlequin install"
+  fi
 }
 
 main() {
